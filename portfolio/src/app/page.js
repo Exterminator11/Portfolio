@@ -59,7 +59,7 @@ export default function Home() {
         <div className="flex items-center space-x-4 flex-shrink-0">
           <ThemeToggle />
           <Link
-            href="https://drive.google.com/file/d/1wUob56zdvm8leUlp0FTPi3-rvVAKTSZM/view?usp=share_link"
+            href="https://drive.google.com/file/d/1_0y2ku27vT7Pq3euC60wkhjNXYlAyATQ/view?usp=share_link"
             target="_blank"
             rel="noopener noreferrer"
             className="text-green-500 hover:text-green-600 font-mono transition-colors duration-200">
@@ -118,7 +118,7 @@ export default function Home() {
               </li>
               <li className="pt-2 border-t border-green-500/20">
                 <Link
-                  href="https://drive.google.com/file/d/1wUob56zdvm8leUlp0FTPi3-rvVAKTSZM/view?usp=share_link"
+                  href="https://drive.google.com/file/d/1_0y2ku27vT7Pq3euC60wkhjNXYlAyATQ/view?usp=share_link"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-green-500 hover:text-green-600 font-mono transition-colors duration-200">
