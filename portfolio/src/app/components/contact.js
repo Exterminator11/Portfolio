@@ -9,7 +9,7 @@ const Contact = () => {
     <div id="contact" className="section bg-background">
       <div className="container">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="text-green-500 font-mono text-lg md:text-xl mb-4">04.</div>
+          <div className="text-green-500 font-mono text-lg md:text-xl mb-4">05.</div>
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">Shoot Me a Note</h2>
 
           {/* Description */}

@@ -68,7 +68,7 @@ export default function AboutMe() {
               {/* Image container */}
               <div className="relative w-full aspect-square bg-hover-background rounded-lg overflow-hidden">
                 <Image
-                  src="/profile.jpeg"
+                  src="/pfp.jpeg"
                   alt="Image"
                   fill
                   sizes="(max-width: 768px) 100vw, (min-width: 769px) 50vw"

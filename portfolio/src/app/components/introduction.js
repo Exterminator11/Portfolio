@@ -9,7 +9,7 @@ export default function Introduction() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [textIndex, setTextIndex] = useState(0);
-  const texts = ['Rachit Das.', 'ML Engineer.', 'AI Developer.'];
+  const texts = ['Rachit Das.', 'ML Engineer.', 'AI Engineer.'];
 
   useEffect(() => {
     const currentText = texts[textIndex];
