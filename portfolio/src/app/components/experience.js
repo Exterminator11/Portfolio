@@ -3,9 +3,17 @@
 import React, { useState } from 'react';
 
 const Experience = () => {
-  const [selectedCompany, setSelectedCompany] = useState('SolvusAI');
+  const [selectedCompany, setSelectedCompany] = useState('Acentra Health');
 
   const companies = {
+    'Acentra Health': {
+      role: 'AI Engineer Intern',
+      period: 'May 2026 - Present',
+      responsibilities: [
+        'Introduced and developed a data agnostic rubric to evaluate RAG pipelines, Agent workflows, Summaries and text to SQL pipelines',
+        'Developed a skill library for agents to automate agent workflows',
+      ]
+    },
     'SolvusAI': {
       role: 'AI/ML Engineer',
       period: 'October 2024 - April 2025',
