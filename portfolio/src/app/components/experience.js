@@ -7,17 +7,27 @@ const Experience = () => {
 
   const companies = {
     'Acentra Health': {
-      role: 'AI Engineer Intern',
-      period: 'May 2026 - Present',
-      responsibilities: [
-        'Introduced and developed a data agnostic rubric to evaluate RAG pipelines, Agent workflows, Summaries and text to SQL pipelines',
-        'Developed a skill library for agents to automate agent workflows',
+      positions: [
+        {
+          role: 'Associate AI/ML Engineer',
+          period: 'August 2026 - Present',
+          responsibilities: ["Designing evals for AI agents to assess their performance in real-world scenarios, focusing on metrics like accuracy, efficiency, and adaptability.",]
+        },
+        {
+          role: 'AI Engineer Intern',
+          period: 'May 2026 - August 2026',
+          responsibilities: [
+            'Introduced and developed a data agnostic rubric to evaluate RAG pipelines and Agent workflows using metrics like faithfulness, reverse retrieval, Answer quality and coherence using LLM as a judge and golden datasets.',
+            'Developed a skill library for agents to automate agent workflows',
+          ]
+        }
       ]
     },
     'SolvusAI': {
-      role: 'AI/ML Engineer',
-      period: 'October 2024 - April 2025',
-      responsibilities: [
+      positions: [{
+        role: 'AI/ML Engineer',
+        period: 'October 2024 - April 2025',
+        responsibilities: [
         'Engineered a custom agent framework for information retrieval, reducing processing time by 40%',
         'Developed preprocessing and OCR techniques to extract biomarkers from medical reports, improving analysis accuracy by 30%',
         'Developed a Machine learning based caching system using ANNOY that saved LLM costs by 20%.',
@@ -26,23 +36,28 @@ const Experience = () => {
         'Developed a search system using redis-stack facilitating < 100ms outputs.',
         'Engineered a deployment pipeline using Docker and Github actions to deploy LLM based products cutting down deployment time by 50%.',
         'Enhanced the accuracy of correcting medicine names from prescriptions by 20% through the implementation of a custom fuzzy matching algorithm.'
-      ]
+        ]
+      }]
     },
     'Xfusion Technologies': {
-      role: 'Product Engineer Intern',
-      period: 'April 2024 - July 2024',
-      responsibilities: [
+      positions: [{
+        role: 'Product Engineer Intern',
+        period: 'April 2024 - July 2024',
+        responsibilities: [
         'Streamlined the existing ML pipeline by creating a universal module for time series forecasting using PyCaret and Statsmodels.',
         'Improved the model evaluation process by incorporating the permutation importance metric into the existing workflow.'
-      ]
+        ]
+      }]
     },
     'Open Source Contributor':{
-        role:'Open Source Contributor',
-        period:'Lifetime',
-        responsibilities:[
+        positions: [{
+          role:'Open Source Contributor',
+          period:'Lifetime',
+          responsibilities:[
             'Built an OpenAPI parser for the DocsGPT organization that parses yaml files to convert API data into prompts for large language models.',
             'Engineered 4 web crawlers as part of the AllThePlaces project that scrape data from the web and organize that data that is used by businesses all over the world.'
-        ]
+          ]
+        }]
     }
   };
 
@@ -97,27 +112,27 @@ const Experience = () => {
 
           {/* Job details */}
           <div className="flex-1 lg:pl-8">
-            <div className="mb-6">
-              <h3 className="text-xl md:text-2xl font-light mb-2 leading-tight text-foreground">
-                {companies[selectedCompany].role}{' '}
-                <span className="text-green-500">
-                  {selectedCompany !== 'Open Source Contributor' && (
-                    <>@ {selectedCompany}</>
-                  )}
-                </span>
-              </h3>
-              <p className="text-muted-foreground font-mono text-sm md:text-base">
-                {companies[selectedCompany].period}
-              </p>
-            </div>
+            <div className="space-y-8">
+              {companies[selectedCompany].positions.map((position) => (
+                <div key={`${position.role}-${position.period}`}>
+                  <div className="mb-6">
+                    <h3 className="text-xl md:text-2xl font-light mb-2 leading-tight text-foreground">
+                      {position.role}{' '}
+                      <span className="text-green-500">
+                        {selectedCompany !== 'Open Source Contributor' && <>@ {selectedCompany}</>}
+                      </span>
+                    </h3>
+                    <p className="text-muted-foreground font-mono text-sm md:text-base">{position.period}</p>
+                  </div>
 
-            <div className="space-y-3 md:space-y-4">
-              {companies[selectedCompany].responsibilities.map((responsibility, index) => (
-                <div key={index} className="flex items-start gap-3 md:gap-4">
-                  <div className="text-green-500 mt-1.5 md:mt-2 text-sm flex-shrink-0">▶</div>
-                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    {responsibility}
-                  </p>
+                  <div className="space-y-3 md:space-y-4">
+                    {position.responsibilities.map((responsibility, index) => (
+                      <div key={index} className="flex items-start gap-3 md:gap-4">
+                        <div className="text-green-500 mt-1.5 md:mt-2 text-sm flex-shrink-0">▶</div>
+                        <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{responsibility}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>

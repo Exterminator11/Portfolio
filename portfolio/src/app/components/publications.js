@@ -5,6 +5,20 @@ import { FileText, ExternalLink } from 'lucide-react';
 export default function Publications() {
   const publications = [
     {
+      year: "2026",
+      venue: "Independent Research",
+      status: "Mechanistic interpretability study",
+      title: "Universal Lies",
+      authors: [
+        { name: "Rachit Das", bold: true },
+        { name: "Aalekh Bukhariya", bold: true },
+      ],
+      links: [
+        { label: "GitHub", icon: "external", href: "https://github.com/Exterminator11/hallucinations_arc" },
+        { label: "View paper", icon: "external", href: "https://drive.google.com/file/d/15as3OdDgL8enGjfb7sfxE2mcPmcyxxk2/view?usp=sharing" },
+      ],
+    },
+    {
       year: "2023",
       venue: "SCOPE Journal",
       status: "Scopus-indexed · pp. 1640-1649",

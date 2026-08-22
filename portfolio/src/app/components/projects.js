@@ -8,6 +8,15 @@ const Projects = () => {
 
   const projects = [
     {
+      title: "Universal Lies",
+      description: "Universal Lies is a mechanistic study of hallucinations in large language models. Using TruthfulQA across Qwen, Llama, and Mistral models, it analyzes hidden-state geometry, attention patterns, linear probes, KV-cache dynamics, embeddings, and neuron ablations. The project identifies internal signatures of hallucination, including reduced attention to question-context tokens and disrupted representational structure after neuron ablation, with probes achieving up to 0.85 AUC in hallucination detection.",
+      technologies: ["AI safety","Large Language Models", "Mechanistic Interpretability"],
+      githubLink: "https://github.com/Exterminator11/hallucinations_arc",
+      showGithub: "true",
+      externalLink: "https://drive.google.com/file/d/15as3OdDgL8enGjfb7sfxE2mcPmcyxxk2/view?usp=sharing",
+      showExternal: true
+    },
+    {
       title: "bhAIya",
       description: "bhAIya is an AI app, built with Python and Llama, Mistral, and Llava-phi Vision models, to help Indian shopkeepers. It gives personalized recommendations and allows smart search (by text or image), even offering instant product info from a photo. The system learns from store databases for efficient searching. Beyond retail, its smart search and recommendation features are adaptable for various fields, improving how users find information.",
       technologies: ["Python", "Hugging Face", "PyTorch", "Ollama", "FastAPI", "JSON", "Redis", "MongoDB","HTML", "CSS", "JavaScript"],
@@ -138,4 +147,3 @@ const Projects = () => {
 };
 
 export default Projects;
-
