@@ -1,3 +1,4 @@
+import "@fontsource/dotgothic16/latin-400.css";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { ArrowUpRight, Volume2, VolumeX } from "lucide-react";
+import Network from "./Network";
 import Friends from "./Friends";
 import Contents from "./Contents";
 import { secrets, predictions } from "./secrets";
@@ -36,6 +37,62 @@ function Pixel({ name = "About" }) {
         strokeWidth="1.2"
       />
     </svg>
+  );
+}
+
+const bootMessages = [
+  "Initializing neural pathways…",
+  "Loading model weights…",
+  "Calibrating attention heads…",
+  "Checking for hallucinations…",
+  "Welcome, human.",
+];
+
+function Startup({ finish }) {
+  const [step, setStep] = useState(0);
+  const skip = useRef(null);
+  useEffect(() => {
+    skip.current.focus();
+    const timers = bootMessages.map((_, i) =>
+      setTimeout(
+        () => {
+          if (i === bootMessages.length - 1) finish(false);
+          else setStep(i + 1);
+        },
+        650 + (i + 1) * 550,
+      ),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [finish]);
+  return (
+    <div className="startup">
+      <div role="dialog" aria-label="Starting Rachintosh">
+        <div className="titlebar">
+          <div>
+            <span>Rachintosh OS 1.0</span>
+          </div>
+        </div>
+        <div className="startup-body">
+          <Pixel />
+          <div className="boot-log">
+            {bootMessages.map((line, i) => (
+              <div
+                key={line}
+                style={{ visibility: i <= step ? "visible" : "hidden" }}
+              >
+                {line}
+              </div>
+            ))}
+          </div>
+          <div className="meter" aria-hidden="true">
+            <div style={{ width: (step + 1) * 20 + "%" }} />
+          </div>
+          <button ref={skip} onClick={() => finish(false)}>
+            Skip startup ↵
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -224,6 +281,8 @@ function AppWindow({ name, open, close, focus, active }) {
 }
 
 export default function Home() {
+  const [booting, setBooting] = useState(false);
+  const started = useRef(false);
   const [inside, setInside] = useState(false);
   const [windows, setWindows] = useState([]);
   const [paused, setPaused] = useState(false);
@@ -256,6 +315,11 @@ export default function Home() {
   }
   function enter() {
     if (sound) chime();
+    setBooting(
+      !started.current &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    );
+    started.current = true;
     setInside(true);
     setWindows(["About"]);
   }
@@ -274,6 +338,7 @@ export default function Home() {
           a.toLowerCase() === (hash === "publications" ? "research" : hash),
       );
       if (match) {
+        setBooting(false);
         setInside(true);
         open(match);
       }
@@ -284,6 +349,10 @@ export default function Home() {
   }, []);
   useEffect(() => {
     function key(e) {
+      if (booting && e.key === "Escape") {
+        setBooting(false);
+        return;
+      }
       if (e.key === "Escape") {
         if (menu) {
           setMenu(false);
@@ -339,60 +408,69 @@ export default function Home() {
       </div>
       {inside && (
         <div className="desktop" onClick={() => setMenu(false)}>
-          <Friends paused={paused} />
-          <nav>
-            <button onClick={leave} aria-label="Exit desktop">
-              <Pixel /> Exit
-            </button>
-            <button
-              ref={fileButton}
-              aria-expanded={menu}
-              onClick={(e) => {
-                e.stopPropagation();
-                setMenu(!menu);
-              }}
-            >
-              File ▾
-            </button>
-            <a href={links.Resume} target="_blank" rel="noreferrer">
-              Resume ↗
-            </a>
-            <a href="/portfolio">Portfolio</a>
-            <Clock />
-            {menu && (
-              <div className="menu">
+          <Network paused={paused} />
+          {booting ? (
+            <Startup finish={setBooting} />
+          ) : (
+            <>
+              <Friends paused={paused} />
+              <nav>
+                <button onClick={leave} aria-label="Exit desktop">
+                  <Pixel /> Exit
+                </button>
+                <button
+                  ref={fileButton}
+                  aria-expanded={menu}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setMenu(!menu);
+                  }}
+                >
+                  File ▾
+                </button>
+                <a href={links.Resume} target="_blank" rel="noreferrer">
+                  Resume ↗
+                </a>
+                <a href="/portfolio">Portfolio</a>
+                <Clock />
+                {menu && (
+                  <div className="menu">
+                    {apps.map((a) => (
+                      <button key={a} onClick={() => open(a)}>
+                        {a}
+                      </button>
+                    ))}
+                    <button
+                      className="motion-control"
+                      onClick={() => setPaused(!paused)}
+                    >
+                      {paused ? "Resume animation" : "Pause animation"}
+                    </button>
+                  </div>
+                )}
+              </nav>
+              <aside aria-label="Applications">
                 {apps.map((a) => (
                   <button key={a} onClick={() => open(a)}>
-                    {a}
+                    <Pixel name={a} />
+                    <span>{a}</span>
                   </button>
                 ))}
-                <button
-                  className="motion-control"
-                  onClick={() => setPaused(!paused)}
-                >
-                  {paused ? "Resume animation" : "Pause animation"}
-                </button>
-              </div>
-            )}
-          </nav>
-          <aside aria-label="Applications">
-            {apps.map((a) => (
-              <button key={a} onClick={() => open(a)}>
-                <Pixel name={a} />
-                <span>{a}</span>
-              </button>
-            ))}
-          </aside>
-          {windows.map((name) => (
-            <AppWindow
-              key={name}
-              name={name}
-              active={windows.at(-1) === name}
-              open={open}
-              focus={() => open(name)}
-              close={() => setWindows((old) => old.filter((a) => a !== name))}
-            />
-          ))}
+              </aside>
+              {windows.map((name) => (
+                <AppWindow
+                  key={name}
+                  name={name}
+                  active={windows.at(-1) === name}
+                  open={open}
+                  focus={() => open(name)}
+                  close={() =>
+                    setWindows((old) => old.filter((a) => a !== name))
+                  }
+                />
+              ))}
+            </>
+          )}
         </div>
       )}
     </main>
