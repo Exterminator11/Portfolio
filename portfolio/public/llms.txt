@@ -1,0 +1,20 @@
+# Rachit Das
+
+> AI/ML engineer at Acentra Health. Research interests include hallucinations and misalignment in language and vision-language models.
+
+## Public portfolio
+
+- [All records as JSON](https://rachitdas.vercel.app/api/portfolio)
+- [Readable portfolio](https://rachitdas.vercel.app/portfolio)
+- [Résumé PDF](https://rachitdas.vercel.app/Rachit-Das.pdf)
+
+## Search
+
+GET /api/portfolio accepts two optional query parameters. No authentication is required.
+- section selects about, experience, projects, research or contact.
+- q matches all space-separated terms in a single record, ignoring case. Maximum length is 200 characters.
+
+[Example research search](https://rachitdas.vercel.app/api/portfolio?section=research&q=hallucinations)
+
+Results include source links. Empty searches return all records. Invalid filters return HTTP 400.
+In browsers with WebMCP, the read-only search_portfolio tool accepts the same inputs.

@@ -103,3 +103,38 @@ export const links = {
   Blog: "https://medium.com/@rachit1031",
   Resume: "/Rachit-Das.pdf",
 };
+
+export const about = {
+  name: "Rachit Das",
+  description:
+    "I’m an Associate AI/ML Engineer at Acentra Health. I build tools for clinicians and QA teams, and study why language models hallucinate or give unsafe advice.",
+  education: [
+    {
+      school: "George Washington University",
+      degree:
+        "M.S. Computer Science, Machine Intelligence and Cognition · Expected May 2027 · GPA 3.78/4.0",
+    },
+    {
+      school: "Keshav Memorial Institute of Technology",
+      degree:
+        "B.Tech. Computer Science, AI and Machine Learning · June 2025 · GPA 3.6/4.0",
+    },
+  ],
+  skills: [
+    "Python",
+    "Java",
+    "C++",
+    "TypeScript",
+    "PyTorch",
+    "TensorFlow",
+    "Hugging Face",
+    "scikit-learn",
+    "FastAPI",
+    "AWS",
+    "Docker",
+    "Redis",
+    "MongoDB",
+  ],
+  achievements:
+    "I’ve won three national hackathons and contributed to DocsGPT and AllThePlaces.",
+};
