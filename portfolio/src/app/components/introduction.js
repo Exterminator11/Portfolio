@@ -9,9 +9,10 @@ export default function Introduction() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [textIndex, setTextIndex] = useState(0);
-  const texts = ['Rachit Das.', 'ML Engineer.', 'AI Engineer.'];
+
 
   useEffect(() => {
+    const texts = ['Rachit Das.', 'ML Engineer.', 'AI Engineer.'];
     const currentText = texts[textIndex];
     
     const timeout = setTimeout(() => {
@@ -35,7 +36,7 @@ export default function Introduction() {
     }, isDeleting ? 50 : 150);
 
     return () => clearTimeout(timeout);
-  }, [currentIndex, isDeleting, textIndex, texts]);
+  }, [currentIndex, isDeleting, textIndex]);
 
   return (
     <div className="section bg-background">

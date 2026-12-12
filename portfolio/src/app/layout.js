@@ -1,33 +1,18 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from '@vercel/analytics/next';
-import { ThemeProvider } from './context/ThemeContext';
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata = {
-  title: "Rachit's Portfolio",
-  description: "Rachit Das - Machine Learning Engineer",
+  title: "Rachintosh — Rachit Das",
+  description:
+    "Rachit Das, AI/ML engineer at Acentra Health and computer science graduate student at George Washington University. Projects, publications and experience.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-200`}
-      >
-        <ThemeProvider>
-          {children}
-          <Analytics />
-        </ThemeProvider>
+    <html lang="en">
+      <body>
+        {children}
+        <Analytics />
       </body>
     </html>
   );
